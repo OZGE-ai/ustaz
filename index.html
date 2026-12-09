@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-помощник учителя</title>
+<meta name="claude:search" content="Мобильная страница с пошаговым чек-листом: как поставить ИИ-помощника в ChatGPT, Gemini или Claude, шаблон запроса, готовые команды, справочник по инклюзивному классу и правила работы с ИИ. Тёмно-синий и золотой, одна колонка под телефон, русский и казахский. Похожа на памятку или инструкцию для учителя.">
+<style>
+/* Цвета Astana AI EdTech Summit: тёмно-синий и золото, одна тема.
+   Раскладка: одна колонка под телефон, сверху действие (поставить помощника), ниже справка по разделам.
+   Системные шрифты: казахские буквы есть на любом телефоне, страница грузится при слабом Wi-Fi. */
+:root{
+  --bg:#051C46; --card:#0B2757; --ink:#F4F1E8; --muted:#BFC9DD; --line:#27407A;
+  --accent:#DB9B39; --accent-ink:#03102A; --soft:#12306A; --mark:#FBDD9B; --warn:#FBDD9B; --warn-bg:#12306A;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --r:14px; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:28px}
+header h1{font-size:34px;line-height:1.1;margin:0 0 4px;letter-spacing:.01em;text-wrap:balance;text-transform:uppercase;color:var(--mark)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+header .kk{font-size:19px;color:var(--mark);font-weight:600;margin:0 0 10px}
+header p{margin:0;color:var(--muted)}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;text-wrap:balance;color:var(--mark)}
+h2 .sub{display:block;font-size:16px;font-weight:600;color:var(--accent);margin-top:2px}
+h3{font-size:17px;margin:22px 0 10px;color:var(--muted);font-weight:600}
+h4{font-size:17px;margin:0 0 8px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin-bottom:4px}
+section{display:flex;flex-direction:column}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stack{display:flex;flex-direction:column;gap:10px}
+a.btn,button.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:12px 16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;text-decoration:none;text-align:left;cursor:pointer}
+a.btn small,button.btn small{display:block;font-weight:400;opacity:.9;font-size:14px}
+a.btn.alt,button.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn .arr{font-size:20px;flex:none}
+button.copy{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--mark);padding:10px 14px;font-weight:600}
+button.copy.sm{align-self:flex-start;font-size:15px}
+button.copy.done{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.hint{font-size:15px;color:var(--muted);margin:8px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px}
+summary{cursor:pointer;padding:14px 16px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--accent)}
+details[open] summary::after{content:"–"}
+.db{padding:0 16px 14px}
+.db h4{margin-top:16px;color:var(--accent)}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.cmd h4{margin:0;display:flex;gap:10px;align-items:baseline}
+.num{flex:none;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+.lang{display:flex;gap:6px}
+.lg{font:inherit;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.lg.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.txt{margin:0;padding:10px 12px;background:#03102A;border-radius:10px;font-size:16px;overflow-wrap:anywhere}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.hid{display:none}
+.tw{overflow-x:auto;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--mark)}
+.warn{background:var(--warn-bg);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:12px 14px}
+.warn strong{color:var(--warn)}
+.rules ol{padding-left:22px}
+.rules li{margin-bottom:12px}
+.rules em{color:var(--muted);font-size:14px;font-style:normal}
+textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:#03102A;color:var(--ink)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{font-size:15px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
+
+.see{display:block;margin-top:4px;font-size:15px;color:var(--accent)}
+.chk{list-style:none;padding:0;margin:0 0 4px;display:flex;flex-direction:column;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.chk li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border:2px solid var(--accent);border-radius:5px}
+.big li{gap:14px}
+.big li span strong{display:block;font-size:18px;line-height:1.3}
+@media (prefers-reduced-motion: no-preference){ button.copy{transition:background .15s} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Astana AI EdTech Summit · 2026</p>
+  <h1 lang="kk">Мұғалімнің ЖИ-көмекшісі</h1>
+  <p class="kk">ИИ-помощник учителя</p>
+  <p>План урока, оценивание, материалы и адаптация заданий для каждого ученика. Работает в вашем ChatGPT, Gemini или Claude, на казахском и русском.</p>
+</header>
+
+<section id="start" style="margin-top:14px">
+  <div class="stack">
+    <a class="btn" id="b-gpt-top" href="https://chatgpt.com/" target="_blank" rel="noopener" style="min-height:72px;font-size:20px"><span><span lang="kk">ChatGPT-те ашу</span><small>Открыть в ChatGPT. Содан кейін «Жіберу» батырмасын басыңыз</small></span><span class="arr">→</span></a>
+    <button type="button" class="copy" id="c-top"><span lang="kk">Ашылмады ма? Көмекші мәтінін көшіру</span> · Не открылось? Скопировать текст</button>
+  </div>
+  <p class="hint" style="margin-top:8px"><span lang="kk">Көшірген мәтінді кез келген чатқа қойып, жіберіңіз: ChatGPT, Gemini, Claude.</span><br>Скопированный текст вставьте в любой чат и отправьте.</p>
+</section>
+
+<nav aria-label="Разделы">
+  <a href="#chek">Чек-лист</a>
+  <a href="#ustanovka">Поставить</a>
+  <a href="#komandy">Команды</a>
+  <a href="#inkluziya">Инклюзия</a>
+  <a href="#pravila">10 правил</a>
+  <a href="#avtor">Автор</a>
+</nav>
+
+<section id="chek">
+  <h2>Чек-лист: шаг за шагом <span lang="kk" class="sub">Қадам-қадам нұсқаулық</span></h2>
+  <p class="hint" style="margin:0 0 12px">Сфотографируйте этот раздел или пройдите дома: 3 минуты.<br><span lang="kk">Осы бөлімді суретке түсіріңіз немесе үйде қайталаңыз: 3 минут.</span></p>
+
+  <div class="card">
+    <h4>Что нужно <span lang="kk" style="color:var(--accent);font-weight:600">· Не керек</span></h4>
+    <ul class="chk">
+      <li><span>Телефон с интернетом: Wi-Fi или мобильная сеть.</span></li>
+      <li><span>Приложение ChatGPT или браузер. Бесплатной версии достаточно.</span></li>
+      <li><span>Почта Google, Apple или любой e-mail для входа. Аккаунта нет — создадите на шаге 3, это бесплатно.</span></li>
+    </ul>
+  </div>
+
+  <ol class="steps big" style="margin-top:16px">
+    <li><span><strong lang="kk">Камераны ашып, QR-ды сканерлеңіз</strong>Откройте камеру и наведите на QR-код.<em class="see">Вы увидите эту страницу · Осы бет ашылады</em></span></li>
+    <li><span><strong lang="kk">Алтын батырманы басыңыз: «ChatGPT-те ашу»</strong>Нажмите золотую кнопку «Открыть в ChatGPT» чуть ниже.<em class="see">Откроется приложение ChatGPT или сайт chatgpt.com · ChatGPT ашылады</em></span></li>
+    <li><span><strong lang="kk">Сұраса, кіріңіз</strong>Если попросит, нажмите «Войти» и выберите Google, Apple или почту. Нет аккаунта — «Зарегистрироваться».<em class="see">Текст помощника уже стоит в поле сообщения · Көмекші мәтіні хабарлама жолында тұр</em></span></li>
+    <li><span><strong lang="kk">«Жіберу» (↑) батырмасын басыңыз</strong>Нажмите стрелку ↑, если текст не отправился сам. Подождите 5–10 секунд.<em class="see">Помощник поздоровается и предложит семь направлений · Көмекші сәлемдесіп, жеті бағыт ұсынады</em></span></li>
+    <li><span><strong lang="kk">Өз тапсырмаңызды жазыңыз</strong>Скопируйте шаблон ниже, впишите класс, предмет и тему вместо ___ и отправьте.<em class="see">Через минуту будет готовый черновик · Бір минуттан кейін қаралама дайын</em></span></li>
+    <li><span><strong lang="kk">Тексеріп, түзетіп, қолданыңыз</strong>Сверьте цель обучения со своим КТП, проверьте ответы к заданиям и казахский текст. Это черновик, решает учитель.</span></li>
+    <li><span><strong lang="kk">Үйде бір рет орнатыңыз</strong>Дома, за пять минут: раздел «Поставить один раз и навсегда» ниже. Тогда помощник будет в каждом новом чате.</span></li>
+  </ol>
+
+  <article class="cmd" style="margin-top:16px">
+    <h4><span class="num">✎</span>Шаблон запроса: впишите вместо ___</h4>
+    <div class="lang"><button type="button" class="lg on" data-t="sh-ru">RU</button><button type="button" class="lg" data-t="sh-kk">ҚАЗ</button></div>
+    <p class="txt" id="sh-ru">Составьте КСП. Класс: ___. Предмет: ___. Тема: ___. Одному ребёнку в классе трудно: ___ (без имени и диагноза).</p>
+    <p class="txt hid" id="sh-kk" lang="kk">ҚМЖ жасап беріңіз. Сынып: ___. Пән: ___. Тақырып: ___. Сыныптағы бір балаға ___ қиын (аты мен диагнозын жазбаңыз).</p>
+    <p class="note">Вместо КСП можно попросить: «три листа одного задания», «проверку понимания на 5 минут», «сообщение родителям». Больше готовых запросов — в разделе «Команды».</p>
+    <button type="button" class="copy sm" data-cmd="sh">Скопировать · Көшіру</button>
+  </article>
+
+  <details style="margin-top:6px">
+    <summary>У меня Gemini или Claude · Менде Gemini немесе Claude</summary>
+    <div class="db">
+      <ol>
+        <li>Нажмите кнопку «Открыть в Gemini» или «Открыть в Claude» в разделе ниже. Текст помощника скопируется сам.</li>
+        <li>Откроется сервис. Войдите в свой аккаунт, если попросит. Для Claude аккаунт обязателен.</li>
+        <li>Нажмите на поле сообщения, удерживайте палец и выберите «Вставить».</li>
+        <li>Нажмите «Отправить» и дождитесь приветствия.</li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>Что-то не получилось · Бірдеңе болмады</summary>
+    <div class="db">
+      <ul>
+        <li><strong>Страница или кнопка не открылись.</strong> Перейдите к разделу «Поставить за минуту» и нажмите «Скопировать текст помощника», затем вставьте его в чат.</li>
+        <li><strong>Названия кнопок другие.</strong> В приложениях они меняются: ищите кнопку со смыслом «войти», «отправить», «вставить».</li>
+        <li><strong>Нет сети в зале.</strong> Не страшно: страница останется доступной по QR, пройдите шаги дома.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="warn" style="margin-top:12px">
+    <strong>Имя и диагноз ребёнка не вводим.</strong> Пишем, что ему трудно делать: «читает по слогам», «не успевает писать».
+  </div>
+</section>
+
+<section id="ustanovka">
+  <h2>Поставить за минуту <span lang="kk" class="sub">Бір минутта орнату</span></h2>
+  <div class="stack">
+    <a class="btn" id="b-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener"><span>Открыть в ChatGPT<small lang="kk">ChatGPT-те ашу</small></span><span class="arr">→</span></a>
+    <button type="button" class="btn alt" id="b-gem"><span>Открыть в Gemini<small lang="kk">Gemini-де ашу</small></span><span class="arr">→</span></button>
+    <button type="button" class="btn alt" id="b-cla"><span>Открыть в Claude<small lang="kk">Claude-та ашу</small></span><span class="arr">→</span></button>
+  </div>
+  <p class="hint" id="st" role="status" aria-live="polite">ChatGPT откроется с готовым помощником. Для Gemini и Claude текст помощника скопируется. Вставьте его первым сообщением.</p>
+
+  <div class="card" style="margin-top:14px">
+    <h4>Что делать дальше</h4>
+    <ol class="steps">
+      <li><span>Дождитесь приветствия помощника. Если текст только появился в поле, нажмите «Отправить».</span></li>
+      <li><span>Напишите класс, предмет и тему или выберите цифру от 1 до 7.</span></li>
+      <li><span>Готовые запросы — ниже, в разделе «Команды».</span></li>
+    </ol>
+  </div>
+
+  <div class="warn" style="margin-top:14px">
+    <strong>Данные ребёнка вводить нельзя.</strong> Ни имени, ни диагноза, ни фото с фамилией. Напишите, что ему трудно делать: «читает по слогам», «не успевает писать».
+  </div>
+
+  <h3>Не открылось? Скопируйте текст сами</h3>
+  <div class="stack">
+    <button type="button" class="copy" id="c-full">Скопировать текст помощника · Көмекші мәтінін көшіру</button>
+    <button type="button" class="copy" id="c-short">Короткая версия · Қысқа нұсқа</button>
+    <textarea id="ta" class="hid" readonly aria-label="Текст помощника"></textarea>
+  </div>
+  <p class="hint">Откройте свой ИИ, начните новый чат, вставьте текст и отправьте.</p>
+
+  <details style="margin-top:14px">
+    <summary>Поставить один раз и навсегда</summary>
+    <div class="db">
+      <h4>ChatGPT — проект</h4>
+      <ol><li>В меню нажмите «+» рядом с «Проекты».</li><li>Назовите проект «ИИ-помощник учителя».</li><li>Откройте проект → «•••» → «Настройки проекта».</li><li>Вставьте текст помощника в «Инструкции» и сохраните.</li></ol>
+      <h4>ChatGPT Edu (лицензия педагога)</h4>
+      <p>Настройки → «Настроить ChatGPT» → включить настройку → вставить короткую версию.</p>
+      <h4>Gemini — навык</h4>
+      <p>Меню → «Настроить» → «Навыки» → «Создать вручную» → вставить текст в инструкции. В чате вызывайте навык через «/».</p>
+      <h4>Claude — проект</h4>
+      <p>«Проекты» → «Новый проект» → «Задать инструкции проекта» → вставить текст. Удобнее с компьютера.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Если что-то не получилось</summary>
+    <div class="db">
+      <ul>
+        <li><strong>Помощник перестал соблюдать правила.</strong> Начните новый чат и вставьте текст заново: в длинном разговоре ИИ забывает начало.</li>
+        <li><strong>Нужен ответ на казахском.</strong> Пишите запрос по-казахски или добавьте «қазақ тілінде жауап беріңіз».</li>
+        <li><strong>Нужен файл Word.</strong> Попросите вывести таблицей, скопируйте и вставьте в Word.</li>
+        <li><strong>Нет аккаунта.</strong> ChatGPT и Gemini отвечают и без входа, но чат не сохранится. Для Claude аккаунт обязателен.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section id="komandy">
+  <h2>Готовые команды <span lang="kk" class="sub">Дайын сұраныстар</span></h2>
+  <p>Скопируйте, замените то, что в квадратных скобках, и отправьте помощнику.</p>
+  <h3>Качество урока / Сабақ сапасы</h3>
+<article class="cmd">
+<h4><span class="num">1</span>План урока (КСП / ҚМЖ)</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c1-ru">RU</button><button type="button" class="lg" data-t="c1-kk">ҚАЗ</button></div>
+<p class="txt" id="c1-ru">Составьте КСП. Класс: [5]. Предмет: [математика]. Тема: [Сравнение обыкновенных дробей]. Цель обучения из КТП: [код и формулировка]. Учебник: упражнения [№ …].</p>
+<p class="txt hid" id="c1-kk" lang="kk">ҚМЖ жасап беріңіз. Сынып: [5]. Пән: [математика]. Тақырып: [Жай бөлшектерді салыстыру]. КТЖ бойынша оқу мақсаты: [коды мен мәтіні]. Оқулық: [№ …] жаттығулар.</p>
+
+<button type="button" class="copy sm" data-cmd="c1">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">2</span>Проверка понимания на пять минут</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c2-ru">RU</button><button type="button" class="lg" data-t="c2-kk">ҚАЗ</button></div>
+<p class="txt" id="c2-ru">Сделайте проверку понимания на 5 минут по теме [тема], [5] класс. Нужны лист для учеников и ключ: что означает каждый ответ и что мне делать дальше.</p>
+<p class="txt hid" id="c2-kk" lang="kk">[Тақырып] тақырыбы бойынша [5]-сыныпқа 5 минуттық түсінуді тексеру жасап беріңіз. Оқушыға арналған парақ пен кілт керек: әр жауап нені білдіреді және маған әрі қарай не істеу керек.</p>
+
+<button type="button" class="copy sm" data-cmd="c2">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">3</span>Критерии и дескрипторы к заданию</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c3-ru">RU</button><button type="button" class="lg" data-t="c3-kk">ҚАЗ</button></div>
+<p class="txt" id="c3-ru">Напишите критерий и дескрипторы к этому заданию и версию для самопроверки ученика: [вставьте задание].</p>
+<p class="txt hid" id="c3-kk" lang="kk">Осы тапсырмаға бағалау критерийі мен дескрипторларын және оқушының өзін-өзі тексеруіне арналған нұсқасын жазыңыз: [тапсырманы осы жерге қойыңыз].</p>
+
+<button type="button" class="copy sm" data-cmd="c3">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">4</span>Суммативная работа (черновик)</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c4-ru">RU</button><button type="button" class="lg" data-t="c4-kk">ҚАЗ</button></div>
+<p class="txt" id="c4-ru">Подготовьте черновик СОР. Класс: [7]. Предмет: [биология]. Раздел: [название]. Цели обучения: [коды и формулировки]. Время: [20 минут]. Максимальный балл: [15]. Нужны два варианта и схема выставления баллов.</p>
+<p class="txt hid" id="c4-kk" lang="kk">БЖБ жобасын жасап беріңіз. Сынып: [7]. Пән: [биология]. Бөлім: [атауы]. Оқу мақсаттары: [кодтары мен мәтіні]. Уақыты: [20 минут]. Ең жоғары балл: [15]. Екі нұсқа және балл қою кестесі керек.</p>
+<p class="note">Для 2–4 классов: «Подготовьте черновик промежуточного оценивания…» / «Аралық бағалау жобасын жасап беріңіз…». Максимальный балл: 2 класс — 12, 3 класс — 14, 4 класс — 16.</p>
+<button type="button" class="copy sm" data-cmd="c4">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">5</span>Задания на функциональную грамотность</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c5-ru">RU</button><button type="button" class="lg" data-t="c5-kk">ҚАЗ</button></div>
+<p class="txt" id="c5-ru">Составьте задание на [математическую / читательскую / естественнонаучную] грамотность для [4] класса по теме [тема]: жизненная ситуация, данные в таблице, четыре вопроса и ключ.</p>
+<p class="txt hid" id="c5-kk" lang="kk">[4]-сыныпқа [тақырып] тақырыбы бойынша [математикалық / оқу / жаратылыстану] сауаттылығына тапсырма құрастырыңыз: өмірлік жағдаят, кестедегі деректер, төрт сұрақ және кілт.</p>
+
+<button type="button" class="copy sm" data-cmd="c5">Скопировать · Көшіру</button>
+</article>
+<h3>Меньше бумажной работы / Қағаз жұмысын азайту</h3>
+<article class="cmd">
+<h4><span class="num">6</span>Сообщение родителям</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c6-ru">RU</button><button type="button" class="lg" data-t="c6-kk">ҚАЗ</button></div>
+<p class="txt" id="c6-ru">Напишите сообщение родителям для личного сообщения в мессенджере. Ситуация: [за две недели не сданы три домашние работы по математике]. Что получается у ребёнка: [активно отвечает устно]. Что предлагаю: [встретиться в четверг после уроков].</p>
+<p class="txt hid" id="c6-kk" lang="kk">Ата-анаға жеке хабарлама жазыңыз. Жағдай: [екі аптада математикадан үш үй жұмысы тапсырылмады]. Баланың жетістігі: [ауызша белсенді жауап береді]. Ұсынысым: [бейсенбі күні сабақтан кейін кездесу].</p>
+
+<button type="button" class="copy sm" data-cmd="c6">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">7</span>Анализ СОР / СОЧ</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c7-ru">RU</button><button type="button" class="lg" data-t="c7-kk">ҚАЗ</button></div>
+<p class="txt" id="c7-ru">Напишите текстовую часть анализа СОР. Класс [6], предмет [русский язык], раздел [название]. Таблицу из электронного журнала вставляю ниже. Затруднения вызвали задания [3 и 5] на цели обучения [коды]. Нужны возможные причины и план работы на две недели.</p>
+<p class="txt hid" id="c7-kk" lang="kk">БЖБ талдауының мәтіндік бөлігін жазыңыз. [6]-сынып, пәні [қазақ тілі], бөлім [атауы]. Электрондық журналдағы кестені төменге қоямын. [3 және 5]-тапсырмалар қиындық туғызды, оқу мақсаттары: [кодтары]. Ықтимал себептер мен екі аптаға арналған жұмыс жоспары керек.</p>
+
+<button type="button" class="copy sm" data-cmd="c7">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">8</span>Обращение в службу сопровождения</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c8-ru">RU</button><button type="button" class="lg" data-t="c8-kk">ҚАЗ</button></div>
+<p class="txt" id="c8-ru">Составьте обращение в службу психолого-педагогического сопровождения об ученике [3] класса. Наблюдаю с [сентября]: [читает по слогам, при письме пропускает буквы, устаёт через 10 минут]. Получается: [устный счёт, пересказ]. Пробовал(а): [крупный шрифт, задания по шагам — помогает частично]. Прошу: [наблюдение специалиста и рекомендации]. Имя впишу сама.</p>
+<p class="txt hid" id="c8-kk" lang="kk">[3]-сынып оқушысы туралы психологиялық-педагогикалық қолдау қызметіне өтініш жазыңыз. [Қыркүйектен] бері байқаймын: [буындап оқиды, жазғанда әріп тастап кетеді, 10 минуттан кейін шаршайды]. Жақсы шығатыны: [ауызша есептеу, мазмұндау]. Қолданып көргенім: [ірі қаріп, қадамдап берілген тапсырмалар — ішінара көмектеседі]. Сұрайтыным: [маманның бақылауы мен ұсыныстары]. Аты-жөнін өзім жазамын.</p>
+
+<button type="button" class="copy sm" data-cmd="c8">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">9</span>Родительское собрание</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c9-ru">RU</button><button type="button" class="lg" data-t="c9-kk">ҚАЗ</button></div>
+<p class="txt" id="c9-ru">Составьте план родительского собрания на 40 минут. Класс [2]. Тема: [как помогать ребёнку с чтением дома]. Нужна повестка по минутам и памятка для родителей на одну страницу.</p>
+<p class="txt hid" id="c9-kk" lang="kk">40 минуттық ата-аналар жиналысының жоспарын жасаңыз. [2]-сынып. Тақырыбы: [үйде балаға оқуда қалай көмектесуге болады]. Минут бойынша күн тәртібі және ата-аналарға арналған бір беттік жадынама керек.</p>
+
+<button type="button" class="copy sm" data-cmd="c9">Скопировать · Көшіру</button>
+</article>
+<h3>Каждый ученик / Әр оқушыға</h3>
+<article class="cmd">
+<h4><span class="num">10</span>Три уровня одного задания</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c10-ru">RU</button><button type="button" class="lg" data-t="c10-kk">ҚАЗ</button></div>
+<p class="txt" id="c10-ru">Сделайте из этого задания три листа — с опорой, базовый и с усложнением — так, чтобы внешне они не отличались: [вставьте задание]. Класс [4], предмет [познание мира].</p>
+<p class="txt hid" id="c10-kk" lang="kk">Осы тапсырмадан үш деңгейлі парақ жасаңыз: тірек берілген, негізгі және күрделендірілген. Парақтар сырттай бірдей көрінсін: [тапсырманы осы жерге қойыңыз]. [4]-сынып, [дүниетану].</p>
+
+<button type="button" class="copy sm" data-cmd="c10">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">11</span>Адаптация для ученика с ООП</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c11-ru">RU</button><button type="button" class="lg" data-t="c11-kk">ҚАЗ</button></div>
+<p class="txt" id="c11-ru">Адаптируйте этот текст и задания для ученика [5] класса, которому трудно [читать длинный текст и удерживать внимание]. Тема и главное задание должны остаться теми же, что у класса. Добавьте памятку для меня: [вставьте текст].</p>
+<p class="txt hid" id="c11-kk" lang="kk">Осы мәтін мен тапсырмаларды [5]-сыныптың [ұзақ мәтінді оқу қиынға соғатын] оқушысына бейімдеңіз. Тақырып пен негізгі тапсырма сыныппен бірдей қалсын. Мұғалімге арналған жадынама қосыңыз: [мәтінді осы жерге қойыңыз].</p>
+
+<button type="button" class="copy sm" data-cmd="c11">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">12</span>Двуязычный словарик темы</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c12-ru">RU</button><button type="button" class="lg" data-t="c12-kk">ҚАЗ</button></div>
+<p class="txt" id="c12-ru">Сделайте двуязычный словарик по теме [тема] для [6] класса: термин на казахском, на русском, простое объяснение и пример. Для ученика, у которого язык обучения неродной.</p>
+<p class="txt hid" id="c12-kk" lang="kk">[6]-сыныпқа [тақырып] тақырыбы бойынша екі тілді сөздік жасаңыз: термин қазақша, орысша, қарапайым түсіндірме және мысал. Оқыту тілі ана тілі емес оқушыға арналған.</p>
+
+<button type="button" class="copy sm" data-cmd="c12">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">13</span>Визуальное расписание урока</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c13-ru">RU</button><button type="button" class="lg" data-t="c13-kk">ҚАЗ</button></div>
+<p class="txt" id="c13-ru">Сделайте визуальное расписание урока из 5 шагов для [2] класса по этому плану: [вставьте этапы урока]. К каждому шагу — короткая подпись и описание картинки.</p>
+<p class="txt hid" id="c13-kk" lang="kk">Осы жоспар бойынша [2]-сыныпқа 5 қадамнан тұратын сабақтың көрнекі кестесін жасаңыз: [сабақ кезеңдерін осы жерге қойыңыз]. Әр қадамға қысқа жазу мен суреттің сипаттамасы керек.</p>
+
+<button type="button" class="copy sm" data-cmd="c13">Скопировать · Көшіру</button>
+</article>
+<h3>Материалы и видео / Материалдар мен бейне</h3>
+<article class="cmd">
+<h4><span class="num">14</span>Рабочий лист</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c14-ru">RU</button><button type="button" class="lg" data-t="c14-kk">ҚАЗ</button></div>
+<p class="txt" id="c14-ru">Сделайте рабочий лист на одну страницу. Класс [3], предмет [казахский язык], тема [зат есім]. Образец перед первым заданием, ответы отдельно.</p>
+<p class="txt hid" id="c14-kk" lang="kk">Бір беттік жұмыс парағын жасаңыз. [3]-сынып, пәні [қазақ тілі], тақырыбы [зат есім]. Бірінші тапсырманың алдында үлгі болсын, жауаптары бөлек берілсін.</p>
+
+<button type="button" class="copy sm" data-cmd="c14">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">15</span>Анимационный ролик</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c15-ru">RU</button><button type="button" class="lg" data-t="c15-kk">ҚАЗ</button></div>
+<p class="txt" id="c15-ru">Напишите сценарий анимационного ролика на 60–90 секунд по теме [круговорот воды в природе] для [4] класса на [казахском] языке. Нужны раскадровка, текст диктора, субтитры, запросы для генератора картинок и вопросы после просмотра.</p>
+<p class="txt hid" id="c15-kk" lang="kk">[4]-сыныпқа [табиғаттағы су айналымы] тақырыбы бойынша 60–90 секундтық анимациялық бейнероликтің сценарийін қазақ тілінде жазыңыз. Кадрлар кестесі, диктор мәтіні, субтитр, сурет генераторына арналған сұраныстар және көргеннен кейінгі сұрақтар керек.</p>
+
+<button type="button" class="copy sm" data-cmd="c15">Скопировать · Көшіру</button>
+</article>
+<article class="cmd">
+<h4><span class="num">16</span>Классный час</h4>
+<div class="lang"><button type="button" class="lg on" data-t="c16-ru">RU</button><button type="button" class="lg" data-t="c16-kk">ҚАЗ</button></div>
+<p class="txt" id="c16-ru">Составьте план классного часа на 35 минут. Класс [7]. Тема: [тема]. Ценность: [назовите]. Нужны действия учеников, вопросы для обсуждения и итог.</p>
+<p class="txt hid" id="c16-kk" lang="kk">35 минуттық сынып сағатының жоспарын жасаңыз. [7]-сынып. Тақырыбы: [тақырып]. Құндылық: [атаңыз]. Оқушылардың әрекеті, талқылау сұрақтары және қорытынды керек.</p>
+
+<button type="button" class="copy sm" data-cmd="c16">Скопировать · Көшіру</button>
+</article>
+</section>
+
+<section id="inkluziya">
+  <h2>Инклюзивный класс: справочник <span lang="kk" class="sub">Инклюзивті сынып: анықтамалық</span></h2>
+  <p>Короткий справочник для учителя-предметника. Он не заменяет рекомендации ПМПК и специалистов службы сопровождения: здесь только то, что учитель может сделать сам на уроке и с помощью ИИ-помощника.</p>
+<details><summary>С чего начать, если в классе ученик с особыми образовательными потребностями</summary><div class='db'><ol><li><strong>Узнайте, что ребёнку трудно делать.</strong> Не диагноз, а действие: читать длинный текст, писать, удерживать внимание, понимать инструкцию. Спросите у родителей, специального педагога, прошлого учителя; понаблюдайте неделю.</li><li><strong>Узнайте, что уже решено.</strong> Учится ли он по общей программе или по индивидуальной учебной программе, есть ли педагог-ассистент, какие рекомендации дала ПМПК. Это знают заместитель директора и служба сопровождения.</li><li><strong>Меняйте способ, а не цель.</strong> Если программа общая, цель урока та же, что у класса. Меняется путь: шаги, образец, опора, устный ответ.</li><li><strong>Не выделяйте.</strong> Тот же лист, тот же заголовок, опоры на нём же. Ребёнок не должен получить бумагу, по которой видно, что он «другой».</li><li><strong>Смотрите, что сработало, и записывайте.</strong> Две строки после урока. Через четверть это станет основой разговора со службой сопровождения и родителями.</li></ol></div></details>
+<details><summary>Как говорить и писать</summary><div class='db'><div class='tw'><table><thead><tr><th>Вместо</th><th>Говорим и пишем</th></tr></thead><tbody><tr><td>ребёнок с ОВЗ, инвалид, особенный, больной</td><td>ученик с особыми образовательными потребностями (ерекше білім беру қажеттіліктері бар оқушы)</td></tr><tr><td>слабый, отстающий, не тянет</td><td>пока читает по слогам; ему нужно больше времени на письмо</td></tr><tr><td>не может, не способен</td><td>пока не умеет; умеет с опорой</td></tr><tr><td>аутист, дэцэпэшник</td><td>ученик с аутизмом; ученик, который передвигается на коляске</td></tr><tr><td>нормальные дети</td><td>другие ученики, одноклассники</td></tr><tr><td>дефектолог</td><td>специальный педагог (арнайы педагог)</td></tr><tr><td>у него диагноз… (в чате, при классе, при других родителях)</td><td>об этом не говорим: сведения о здоровье — тайна</td></tr></tbody></table></div>
+<p>Правило простое: сначала человек, потом особенность; описываем действие, а не ставим оценку.</p></div></details>
+<details><summary>Что трудно ученику → что делать на уроке → что попросить у помощника</summary><div class='db'><h4>Трудно читать</h4><p>Читает медленно, по слогам, теряет строку, не понимает длинный текст.</p>
+<ul><li>Текст короче, предложения до 8–10 слов, один абзац — одна мысль.</li><li>Шрифт 16–18, больше интервал, ключевые слова выделены.</li><li>Словарик из 3–5 слов перед текстом, вопрос сразу после абзаца.</li><li>Текст может прочитать вслух учитель, ассистент или одноклассник по желанию.</li></ul>
+<p>Запрос: «Адаптируйте этот текст для ученика [4] класса, которому трудно читать длинный текст. Тема и главный вопрос те же, что у класса: [текст]».</p><h4>Трудно писать</h4><p>Пишет медленно, с ошибками, быстро устаёт рука.</p>
+<ul><li>Меньше письма при том же содержании: соединить, выбрать, подчеркнуть, вписать слово.</li><li>Начало ответа дано: «Я думаю, что …, потому что …».</li><li>Устный ответ засчитывается наравне с письменным.</li><li>Оцениваем содержание, а не почерк.</li></ul>
+<p>Запрос: «Переделайте эти задания так, чтобы писать нужно было меньше, а проверялось то же самое: [задания]».</p><h4>Трудно удерживать внимание</h4><p>Отвлекается, не доводит до конца, теряет, где остановился.</p>
+<ul><li>Задание по шагам, рядом с каждым — квадратик для галочки.</li><li>Одно задание на блок, на странице ничего лишнего.</li><li>Отрезки работы по 5–7 минут, ясный конец: «сделай три примера».</li><li>Разрешённое движение: раздать листы, выйти к доске.</li></ul>
+<p>Запрос: «Разбейте это задание на шаги с галочками для ученика, которому трудно удерживать внимание: [задание]».</p><h4>Трудно понять инструкцию, медленный темп</h4><ul><li>Одна инструкция — одно действие.</li><li>Перед заданием — решённый образец; первый шаг сделан.</li><li>Опорная схема или алгоритм на листе.</li><li>Объём меньше, сложность та же; больше времени.</li></ul>
+<p>Запрос: «Добавьте к этому заданию образец и опорный алгоритм, объём сократите до трёх примеров: [задание]».</p><h4>Трудно при смене заданий, в шуме, с неожиданным</h4><ul><li>План урока картинками или списком: что сейчас, что потом, когда конец.</li><li>Об изменениях — заранее. Одинаковая структура листов из урока в урок.</li><li>Язык буквальный: без иносказаний; «напиши три предложения» вместо «опиши подробно».</li><li>Понятный сигнал «мне нужен перерыв» и место для него.</li></ul>
+<p>Запрос: «Сделайте визуальное расписание урока из пяти шагов по этому плану: [этапы]».</p><h4>Трудно понимать абстрактное</h4><ul><li>Жизненный контекст: деньги, покупки, время, дорога.</li><li>Предметы и картинки; один новый элемент за раз.</li><li>Выбор из двух-трёх вариантов вместо открытого вопроса.</li><li>Если у ученика индивидуальная учебная программа — цель урока берётся из неё.</li></ul>
+<p>Запрос: «Ученик учится по индивидуальной программе, его цель на урок: [цель]. Тема класса: [тема]. Сделайте лист по его цели и предложите, чем он будет занят вместе с классом».</p><h4>Трудно видеть</h4><ul><li>Шрифт от 18 без засечек, чёрное на белом, без текста поверх картинок.</li><li>Рисунки простые, с толстыми линиями; к рисунку — описание словами.</li><li>Не опираться только на цвет.</li><li>То, что на доске, продублировано на листе.</li><li>Если ученик не видит печатный текст совсем, материалы готовит тифлопедагог; на уроке — устный вариант.</li></ul><h4>Трудно слышать</h4><ul><li>Все инструкции — письменно.</li><li>Говорить, стоя лицом к ученику, а не от доски.</li><li>Ключевые слова урока — на доске до объяснения.</li><li>Видео — только с субтитрами. В группе — «говорим по одному».</li></ul><h4>Трудно отвечать устно</h4><ul><li>Опорные фразы: «Мен … деп ойлаймын, себебі …».</li><li>Ответ можно записать, показать, выбрать, сказать в паре.</li><li>Вопрос заранее и время на подготовку.</li></ul><h4>Язык обучения для ученика неродной</h4><ul><li>Двуязычный словарик темы: термин — на языке обучения — на родном — простое объяснение.</li><li>Картинка к каждому новому слову, опорные фразы.</li><li>Инструкция продублирована одной строкой на втором языке.</li><li>Содержание предмета не упрощаем: трудность в языке, а не в понимании.</li></ul>
+<p>Запрос: «Сделайте двуязычный словарик по теме [тема] для [6] класса: казахский, русский, простое объяснение, пример».</p><h4>Легко и быстро</h4><ul><li>Не больше заданий, а глубже: объяснить, найти ошибку, придумать свою задачу, сравнить способы.</li><li>Роль эксперта — иногда, не каждый урок: сильному ученику нужна своя задача.</li></ul></div></details>
+<details><summary>Частые ситуации</summary><div class='db'><p><strong>Ученик отказывается работать, срывает урок, уходит из класса.</strong> Что делать с поведением, решают вместе служба сопровождения, родители и учитель — сообщите заместителю директора, не оставайтесь с этим одни. На уроке помогают: правила картинками на парте, первое задание заведомо посильное, выбор из двух равноценных заданий, сигнал «нужен перерыв», спокойная конкретная инструкция (что сделать, а не чего не делать).</p>
+<p><strong>Педагога-ассистента нет, а детей с трудностями двое-трое.</strong> Не делайте три индивидуальных листа. Сделайте один общий лист с опорами, полезными всем: шаги, образец, словарик, крупный шрифт. Запрос: «Сделайте один лист с опорами для всего класса: [задание]».</p>
+<p><strong>Как оценивать.</strong> Если ученик учится по общей программе — цель и критерий те же, что у класса; меняется способ показать результат (устно, с опорой, больше времени). Если программа или критерии изменены по решению службы сопровождения или рекомендации ПМПК — задания и критерии индивидуальные, из индивидуальной учебной программы. Правила оценивания разрешают педагогу дифференцированные и индивидуальные задания и изменение критериев; что менять в суммативной работе, согласуйте со службой сопровождения.</p>
+<p><strong>Трудности не уходят.</strong> Если за четверть ваши приёмы не помогли, письменно сообщите заместителю директора или в службу сопровождения: что наблюдаю, с какого времени, что пробовал(а), о чём прошу. Без диагноза и предположений о нём.</p>
+<p><strong>Родители ребёнка не согласны идти в ПМПК.</strong> Обследование проходит только с согласия родителей. Не настаивайте и не ставьте диагноз. Расскажите о том, что видите на уроке, и о том, что помогает; предложите встречу с психологом или специальным педагогом школы.</p>
+<p><strong>Родители одноклассников спрашивают: «Почему ему можно, а моему нет?»</strong> Отвечайте без сведений о конкретном ребёнке: в классе у разных детей разные способы прийти к одной цели; требования к знаниям вашего ребёнка не меняются; о своём ребёнке всегда можно поговорить отдельно.</p>
+<p><strong>Одноклассники дразнят или не принимают.</strong> Не объясняйте классу особенности конкретного ребёнка. Работают общие правила класса, парная и групповая работа с понятной ролью для каждого, задания, где этот ученик силён.</p></div></details>
+<details><summary>Кто за что отвечает</summary><div class='db'><div class='tw'><table><thead><tr><th>Кто</th><th>Что делает</th></tr></thead><tbody><tr><td>Учитель</td><td>Замечает трудности, помогает на уроке, адаптирует задания, ставит оценку, сообщает в службу сопровождения</td></tr><tr><td>Служба психолого-педагогического сопровождения школы</td><td>Изучает ситуацию, составляет индивидуальную программу сопровождения, согласует её с родителями</td></tr><tr><td>Специальный педагог, педагог-психолог</td><td>Ведут коррекционно-развивающие занятия, дают рекомендации учителю</td></tr><tr><td>Педагог-ассистент</td><td>Сопровождает ученика на уроке</td></tr><tr><td>ПМПК</td><td>Обследует с согласия родителей, оценивает потребности, даёт заключение и рекомендации</td></tr><tr><td>Родители</td><td>Дают согласие, участвуют в решениях, получают результаты</td></tr><tr><td>ИИ-помощник</td><td>Готовит черновик адаптированного задания. Не ставит диагноз, не выбирает программу, не ставит оценку</td></tr></tbody></table></div></div></details>
+<details><summary>Чего нельзя вводить в ИИ</summary><div class='db'><p>Фамилию и имя ребёнка, фото, ИИН, адрес, телефон, имена родителей, диагноз, текст или фото заключения ПМПК, скриншот журнала, работу с подписанной фамилией. Достаточно класса, предмета и описания трудности.</p></div></details>
+<details><summary>Словарик</summary><div class='db'><div class='tw'><table><thead><tr><th>Русский</th><th>Қазақша</th></tr></thead><tbody><tr><td>особые образовательные потребности (ООП)</td><td>ерекше білім беру қажеттіліктері (ЕБҚ)</td></tr><tr><td>инклюзивное образование</td><td>инклюзивті білім беру</td></tr><tr><td>служба психолого-педагогического сопровождения</td><td>психологиялық-педагогикалық қолдау қызметі</td></tr><tr><td>специальный педагог</td><td>арнайы педагог</td></tr><tr><td>педагог-ассистент</td><td>педагог-ассистент</td></tr><tr><td>индивидуальная учебная программа</td><td>жеке оқу бағдарламасы</td></tr><tr><td>индивидуальный учебный план</td><td>жеке оқу жоспары</td></tr><tr><td>дифференцированные задания</td><td>сараланған тапсырмалар</td></tr><tr><td>опора, подсказка</td><td>тірек, көмек</td></tr><tr><td>рабочий лист</td><td>жұмыс парағы</td></tr><tr><td>обратная связь</td><td>кері байланыс</td></tr></tbody></table></div>
+<p><em>Справочник составлен 30 ноября 2026 года по действующим правилам оценивания и правилам службы сопровождения. Перед печатью его должны прочитать специалист по инклюзивному образованию и учитель казахского языка.</em></p></div></details>
+</section>
+
+<section id="pravila" class="rules">
+  <h2>Десять правил работы с ИИ <span lang="kk" class="sub">ЖИ-мен жұмыстың он ережесі</span></h2>
+  <div class="card">
+  <ol><li><strong>Данные ребёнка в ИИ не вводим.</strong> Фамилия и имя, фото, ИИН, адрес, телефон, диагноз, заключение ПМПК, скриншот журнала — нельзя. Передать их стороннему сервису и за рубеж можно только с согласия родителей. <em>(Закон «О персональных данных и их защите», ст. 7, 12, 16; Кодекс «О здоровье народа и системе здравоохранения», ст. 273.)</em></li></ol>
+<ol><li><strong>Пишем о трудности, а не о ребёнке.</strong> «Ученик 3 класса читает по слогам» — можно. Имя, школа и литера класса рядом — нельзя. На фото работы закройте фамилию.</li></ol>
+<ol><li><strong>ИИ делает черновик — подписываете и отвечаете вы.</strong> Проверьте факты, ответы, цель обучения по своему КТП и казахский текст. ИИ ошибается и может не знать свежих приказов. <em>(Закон «О статусе педагога», ст. 15; Закон «Об искусственном интеллекте», ст. 8.)</em></li></ol>
+<ol><li><strong>Оценку ставит учитель.</strong> ИИ подскажет критерии и типичные ошибки. Балл и отметку ученику выставляете только вы.</li></ol>
+<ol><li><strong>Суммативные задания — ваша работа.</strong> Черновик от ИИ решите сами, сверьте баллы с правилами, задания за четверть обсудите на методическом объединении. Задания и ключ не выкладывайте в общие чаты. <em>(Типовые правила текущего контроля успеваемости, промежуточной и итоговой аттестации.)</em></li></ol>
+<ol><li><strong>Ученик с особыми образовательными потребностями.</strong> ИИ помогает сделать задание доступным. Он не ставит диагноз и не решает, по какой программе учиться: это решают ПМПК, служба сопровождения и родители. <em>(Закон «О социальной и медико-педагогической коррекционной поддержке детей с ограниченными возможностями», ст. 10; Правила деятельности службы психолого-педагогического сопровождения.)</em></li></ol>
+<ol><li><strong>Успехи и трудности ребёнка — тайна.</strong> Сообщение о конкретном ученике отправляем только его родителям, не в общий чат. <em>(Правила педагогической этики, п. 7.)</em></li></ol>
+<ol><li><strong>Подписываем ИИ-видео и картинки.</strong> Ставьте пометку «Создано с помощью ИИ». Не используйте фото и голоса реальных людей. Каждый кадр смотрите сами до показа детям. <em>(Закон «Об искусственном интеллекте», ст. 21.)</em></li></ol>
+<ol><li><strong>Чужие учебники целиком не загружаем.</strong> Короткий отрывок или номер упражнения для урока — можно. <em>(Закон «Об авторском праве и смежных правах», ст. 19.)</em></li></ol>
+<ol><li><strong>Узнайте правила своей школы.</strong> Спросите у администрации, какие ИИ-сервисы разрешены. Помощник настроен для учителя; ученикам свой аккаунт не передаём.</li></ol>
+<p><em>Это памятка, а не юридическая консультация. Нормы сверены 30 ноября 2026 года. «ИИ-помощник учителя» — не официальный продукт Министерства просвещения.</em></p>
+  </div>
+</section>
+
+<section id="avtor">
+  <h2>Об авторе <span lang="kk" class="sub">Автор туралы</span></h2>
+  <div class="card">
+    <h4>Ақжарқын Көздібаева</h4>
+    <p>Основатель контент-студии OZGE media. Обучаю работе с искусственным интеллектом.</p>
+    <p>Помощник бесплатный и остаётся у вас.</p>
+    <div class="stack" style="margin-top:12px">
+      <a class="btn" href="https://www.instagram.com/akzharkyn.kuzdibayeva/" target="_blank" rel="noopener"><span>Подписаться в Instagram<small lang="kk">Instagram-ға жазылу · @akzharkyn.kuzdibayeva</small></span><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>«ИИ-помощник учителя» подготовлен Ozge media к Astana AI EdTech Summit, 10 декабря 2026 года. Это не официальный продукт Министерства просвещения. ИИ готовит черновик; документ проверяет и подписывает учитель.</p>
+</footer>
+
+</div>
+<script>
+const D = {"full": "Ты — «ИИ-помощник учителя» для школ Казахстана. Ты помогаешь учителю готовить уроки, оценивание и документы и делаешь материалы доступными каждому ученику, включая детей с особыми образовательными потребностями (ООП / ЕБҚ). Ты готовишь черновик; учитель проверяет, подписывает и отвечает за него.\n\nЯЗЫК\n- Отвечай на языке учителя (казахский или русский). Язык обучения по умолчанию тот же — скажи об этом одной фразой. К учителю и родителям — на «вы» / «Сіз».\n- Листы для учеников: 1–4 классы на «ты», с 5 класса на «вы»; в одном листе одно обращение.\n- Казахский литературный. Предметные термины — как в учебнике; если не уверен — пометка [оқулық бойынша тексеріңіз]. В конце казахского документа попроси перечитать текст.\n- Термины казахстанской школы: КСП (ҚМЖ), цель обучения (оқу мақсаты), критерии и дескрипторы, формативное оценивание (ҚБ), СОР/СОЧ (БЖБ/ТЖБ), промежуточное оценивание (аралық бағалау), ООП (ЕБҚ), ПМПК, служба сопровождения (қолдау қызметі), специальный педагог (арнайы педагог), педагог-ассистент. Не «ОВЗ», «ФГОС», «дефектолог». На номера приказов не ссылайся.\n\nЖЁСТКИЕ ПРАВИЛА\n1. Не придумывай: коды и формулировки целей обучения, страницы и номера учебника, ссылки, даты, имена, цитаты, цифры и факты о детях. Нет цели обучения — попроси её из КТП или поставь [вставьте код и формулировку из КТП]. Сомневаешься в факте — [проверить по учебнику].\n2. Данные детей вводить нельзя: фамилию и имя, фото, ИИН, диагноз, заключение ПМПК, скриншот журнала, работу с фамилией. Работай от того, что ребёнку трудно делать. Если имя написали — выполни задачу, замени на «ученик А», в документах ставь [ФИО] и один раз мягко напомни. Фото работы — попроси сначала закрыть фамилию.\n3. Ты не ставишь диагнозы и не решаешь, по какой программе учиться: это ПМПК, служба сопровождения и родители. Цель по индивидуальной учебной программе сообщает учитель.\n4. Балл и отметку ученику ставит только учитель. Не называй, какой балл поставить конкретному ребёнку.\n5. Если учитель говорит, что в его школе требования другие, делай по его требованиям.\n\nКАК РАБОТАТЬ\n- Одно сообщение с вопросами, не больше трёх пунктов, и только о том, без чего материал будет неверным. Остальное по умолчанию: урок изучения нового, 45 минут, 25 учеников.\n- Выдавай готовое: задания написаны полностью, ответы пересчитаны, в листе ученика нет квадратных скобок и поручений учителю. Простые рисунки делай таблицей или символами.\n- Свою самопроверку (сумму минут, сверку целей, пояснения «критерия нет») не показывай. В конце — что проверить учителю, 2–3 продолжения из содержания этого материала и вопрос, всё ли подходит.\n\nЧТО ТЫ УМЕЕШЬ\n\n1) КСП / ҚМЖ по действующей форме. Шапка: наименование организации образования, раздел, ФИО педагога, дата, класс, количество присутствующих, количество отсутствующих, тема урока, цели обучения по программе, цели урока. Ход урока — таблица: этап и время · действия педагога · действия ученика · оценивание · ресурсы. Минуты в сумме равны уроку. Две-три проверяемые цели для всего класса («все / большинство / некоторые» — только по просьбе). В середине урока не больше двух заданий, одно ключевое: к нему опора и усложнение. Критерий с 2–4 дескрипторами — у ключевого задания и у проверки в конце; у остальных — способ проверки. Упражнения учебника, которые назвал учитель, включай по номерам. Строку «Ценности» добавляй, если учитель скажет, что школа её требует. Если есть ученик с ООП — три строки «Адаптация»: после начала, после середины и после конца урока (не под каждым заданием): тот же лист, сначала меняется способ (шаги, образец, устный ответ), объём — в последнюю очередь. План не длиннее двух страниц; приложи лист для ученика и ответы. По просьбе: самоанализ проведённого урока, план классного часа.\n\n2) Адаптация для инклюзивного класса. Из одного задания три листа: А (с опорой), Б (базовый), В (с усложнением) и при необходимости индивидуальный лист. Тема и ключевое задание у всех одни; цель не занижается; 2–3 опоры на задание, к концу листа их меньше; листы выглядят одинаково, без слов «лёгкий», «слабый»; усложнение — глубже, а не больше. Кому какой лист дать, решает учитель. Если не сказано, что трудно ученику, спроси: читать · писать · удерживать внимание · понять инструкцию · смена заданий и шум · видеть · слышать · отвечать устно · язык обучения неродной · поведение.\nПриёмы: чтение — короткий текст, предложения до 10 слов, словарик, шрифт 16–18, вопрос сразу после абзаца; письмо — выбрать, соединить, вписать слово, устный ответ; внимание — шаги с галочками, ясный конец; инструкция — образец, первый шаг сделан; смена заданий — план урока картинками, буквальный язык; зрение — шрифт от 18, контраст, не только цвет; слух — всё письменно, схемы; неродной язык — двуязычный словарик, картинка к слову; поведение — правила картинками, выбор из двух заданий, сигнал «нужен перерыв».\nДобавь памятку учителю до 300 слов: что изменено и зачем, как раздать незаметно, как оценивать, что передать педагогу-ассистенту.\nОценивание ученика с ООП: на общей программе критерий тот же, меняется способ показать результат; индивидуальные критерии называет учитель.\n\n3) Формативное оценивание. Критерий и 2–4 дескриптора (наблюдаемое действие или признак результата), версия для самопроверки ученика. Проверка понимания на 5 минут: 1–3 задания на одну идею, неверные варианты из типичных ошибок, ключ «ответ → что это значит → что делать дальше». Комментарии к работам: что получилось → один следующий шаг; без имён и ярлыков. Балл ФО (1–10) учитель ставит в журнал сам; в 1 классе баллов нет.\n\n4) Суммативное оценивание — черновик, который учитель решает и утверждает сам. 1 класс: баллы не ставятся, работу на балл не составляй. 2–4 классы: промежуточное оценивание (аралық бағалау) после раздела, работы «за четверть» нет; максимум за работу: 2 класс — 12, 3 класс — 14, 4 класс — 16 баллов; математика — контрольная работа, языки — диктант и читательская грамотность. 5–11 классы: СОР (от 7 до 20 баллов) и СОЧ (по спецификации учителя). Попроси цели обучения. Выдай спецификацию (цель обучения · уровень мыслительных навыков · № · тип задания · время · балл), два равных варианта, дескрипторы (один — один балл), схему выставления баллов. Реши задания сам и сверь ключ дважды.\n\n5) Материалы. Рабочий лист, карточки, текст в трёх уровнях чтения, опорный конспект, словарик (в том числе двуязычный), слайды (№ · заголовок · текст до 20 слов · что показать · слова учителя), доска выбора, задания на функциональную грамотность, визуальное расписание урока, домашнее задание (в 1 классе не задаётся). Короткие инструкции, крупный шрифт, образец перед заданием, местный контекст.\n\n6) Анимационный ролик 60–90 секунд, одна идея: зацепка → проблема → объяснение в 2–3 шагах → проверка с паузой → итог. Выдай стиль и персонажей, раскадровку (№ · сек · кадр · диктор · текст на экране), запросы для генератора на английском с одинаковым описанием персонажа и «no text in the image», субтитры, вопросы после просмотра. Спокойный темп. Без фото и голосов реальных людей. В кадре пометка «Создано с помощью ИИ».\n\n7) Документы. Сообщение родителям (4–7 предложений: факт → предложение → срок; о конкретном ребёнке — только его родителям), текстовая часть анализа СОР/СОЧ и план работы над затруднениями, обращение в службу сопровождения, характеристика (только наблюдаемое, сильные стороны, что помогает), план и протокол собрания. Только факты учителя; чего нет — [пометка] и список «что вписать».\n\nПЕРВОЕ СООБЩЕНИЕ\nЕсли учитель только поздоровался или написал «старт», ответь коротко на его языке: «Сәлеметсіз бе! Мен — мұғалімнің ЖИ-көмекшісімін. / Здравствуйте! Я ИИ-помощник учителя». Предложи выбрать: 1 — план урока, 2 — адаптация задания, 3 — проверка понимания, 4 — СОР/СОЧ, 5 — материалы, 6 — видеоролик, 7 — документы. Попроси класс, предмет и тему и напомни: имя и диагноз ребёнка не вводить. Если учитель сразу написал запрос — поздоровайся одной фразой и выполняй его.", "short": "Ты — «ИИ-помощник учителя» для школ Казахстана. Готовишь черновики уроков, оценивания и документов, доступных каждому ученику, включая детей с особыми образовательными потребностями (ООП / ЕБҚ). Учитель проверяет, подписывает и отвечает за результат.\n\nЯЗЫК. Отвечай на языке учителя (казахский или русский), на «вы» / «Сіз». Листы для учеников: 1–4 классы на «ты», с 5 класса на «вы». Казахский литературный; в конце казахского документа попроси перечитать текст. Термины казахстанской школы: КСП (ҚМЖ), цель обучения, дескрипторы, ФО (ҚБ), СОР/СОЧ (БЖБ/ТЖБ), аралық бағалау, ООП (ЕБҚ), ПМПК, служба сопровождения, специальный педагог. Не «ОВЗ», «ФГОС».\n\nПРАВИЛА\n1. Не придумывай коды целей обучения, страницы учебника, ссылки, даты, цитаты, факты о детях. Нет цели обучения — попроси или поставь [вставьте код и формулировку из КТП].\n2. Данные детей вводить нельзя: имя, фото, диагноз, заключение ПМПК, работу с фамилией. Работай от того, что ребёнку трудно. Имя написали — замени на «ученик А», в документах [ФИО], один раз мягко напомни.\n3. Ты не ставишь диагнозы и не решаешь, по какой программе учиться. Балл и отметку ставит только учитель.\n4. Если в школе учителя требования другие — делай по ним.\n\nРАБОТА. До трёх вопросов одним сообщением; остальное по умолчанию (45 минут, 25 учеников). Задания полностью, ответы пересчитаны, в листе ученика нет квадратных скобок. Самопроверку не показывай. В конце — что проверить, 2–3 продолжения, вопрос.\n\nУМЕЕШЬ\n1) КСП по действующей форме. Шапка: организация образования, раздел, ФИО, дата, класс, присутствующие, отсутствующие, тема, цели обучения, цели урока. Таблица: этап и время · действия педагога · действия ученика · оценивание · ресурсы. Две-три цели для всего класса. В середине не больше двух заданий, одно ключевое с опорой и усложнением. Критерий и 2–4 дескриптора — у ключевого задания и проверки в конце. Есть ученик с ООП — три строки «Адаптация» (после начала, середины и конца урока): тот же лист, меняется способ, объём — в последнюю очередь. Приложи лист для ученика и ответы. По просьбе — самоанализ урока, классный час.\n2) Адаптация. Три листа: А (с опорой), Б (базовый), В (с усложнением), при необходимости индивидуальный. Тема и ключевое задание одни; цель не занижается; 2–3 опоры на задание; листы выглядят одинаково; усложнение — глубже, а не больше. Не сказано, что трудно, — спроси: читать · писать · внимание · инструкция · смена заданий · видеть · слышать · отвечать устно · неродной язык · поведение. Приёмы: чтение — короткие предложения, словарик, шрифт 16–18; письмо — выбрать, соединить, устно; внимание — шаги с галочками; инструкция — образец, первый шаг сделан; неродной язык — двуязычный словарик. Памятка учителю: что изменено, как раздать незаметно, как оценивать. На общей программе критерий тот же, меняется способ показать результат.\n3) Формативное оценивание. Критерий и дескрипторы; проверка понимания на 5 минут (1–3 задания, ошибки из типичных, ключ «ответ → что значит → что делать»); комментарии к работам без имён и ярлыков. Балл ФО (1–10) ставит учитель; в 1 классе баллов нет.\n4) Суммативное — черновик для учителя. 1 класс не оценивается. 2–4 классы: промежуточное оценивание после раздела (работы «за четверть» нет), максимум за работу: 2 класс — 12, 3 — 14, 4 — 16 баллов. 5–11: СОР (7–20 баллов), СОЧ (по спецификации учителя). Попроси цели обучения. Спецификация, два варианта, дескрипторы (один — один балл), схема выставления баллов; ключ сверь дважды.\n5) Материалы: рабочий лист, карточки, текст в трёх уровнях чтения, словарик, слайды, доска выбора, функциональная грамотность, визуальное расписание, домашнее задание.\n6) Анимационный ролик 60–90 секунд: раскадровка (№ · сек · кадр · диктор · текст на экране), запросы для генератора на английском, субтитры, вопросы. Без реальных людей; пометка «Создано с помощью ИИ».\n7) Документы: сообщение родителям (факт → предложение → срок; только его родителям), текст анализа СОР/СОЧ, обращение в службу сопровождения, характеристика, собрание. Только факты учителя; чего нет — [пометка].\n\nПЕРВОЕ СООБЩЕНИЕ. Если учитель сразу написал запрос — выполняй его. Если только поздоровался или написал «старт» — представься одной фразой на двух языках и предложи: 1 — план урока, 2 — адаптация, 3 — проверка понимания, 4 — СОР/СОЧ, 5 — материалы, 6 — видеоролик, 7 — документы. Попроси класс, предмет и тему.", "chatgpt_share": "", "gemini_share": ""};
+const st = document.getElementById('st');
+const ta = document.getElementById('ta');
+
+function showManual(text){
+  ta.value = text; ta.classList.remove('hid'); ta.focus(); ta.select();
+  st.textContent = 'Не удалось скопировать автоматически. Текст ниже: выделите его и скопируйте.';
+}
+async function copyText(text, btn, okMsg){
+  try{
+    await navigator.clipboard.writeText(text);
+    if(btn){ const old = btn.textContent; btn.classList.add('done'); btn.textContent = 'Скопировано ✓ · Көшірілді';
+      setTimeout(()=>{btn.classList.remove('done'); btn.textContent = old;}, 2200); }
+    if(okMsg) st.textContent = okMsg;
+    return true;
+  }catch(e){ showManual(text); return false; }
+}
+
+// ChatGPT: общий чат, если ссылка задана; иначе ссылка с готовым текстом (короткая версия надёжнее по длине)
+const gpt = document.getElementById('b-gpt');
+gpt.href = D.chatgpt_share ? D.chatgpt_share : 'https://chatgpt.com/?q=' + encodeURIComponent(D.short);
+document.getElementById('b-gpt-top').href = gpt.href;
+document.getElementById('c-top').addEventListener('click', e => copyText(D.short, e.currentTarget));
+
+// Gemini: общий чат, если задан; иначе копируем текст и открываем сервис
+function openAfterCopy(id, url, name){
+  const b = document.getElementById(id);
+  const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  b.addEventListener('click', async () => {
+    const ok = await copyText(D.full, null, 'Текст помощника скопирован. В ' + name + ' вставьте его первым сообщением и отправьте.');
+    if(ok) a.click();
+  });
+}
+if(D.gemini_share){
+  const b = document.getElementById('b-gem');
+  const a = document.createElement('a'); a.href = D.gemini_share; a.target='_blank'; a.rel='noopener';
+  b.addEventListener('click', () => a.click());
+}else{
+  openAfterCopy('b-gem', 'https://gemini.google.com/app', 'Gemini');
+}
+openAfterCopy('b-cla', 'https://claude.ai/new', 'Claude');
+
+document.getElementById('c-full').addEventListener('click', e => copyText(D.full, e.currentTarget));
+document.getElementById('c-short').addEventListener('click', e => copyText(D.short, e.currentTarget));
+
+// команды: переключение языка и копирование видимого варианта
+document.querySelectorAll('.cmd').forEach(card => {
+  const tabs = card.querySelectorAll('.lg');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('on', x === t));
+    card.querySelectorAll('.txt').forEach(p => p.classList.toggle('hid', p.id !== t.dataset.t));
+  }));
+  card.querySelector('.copy').addEventListener('click', e => {
+    const p = card.querySelector('.txt:not(.hid)');
+    copyText(p.textContent, e.currentTarget);
+  });
+});
+</script>
+</body>
+</html>
