@@ -143,6 +143,16 @@ body[data-lang="kk"] [data-l]:not([data-l~="kk"]),body[data-lang="ru"] [data-l]:
     </ol>
   </div>
 
+  <div class="card" id="saqtau" style="margin-top:16px">
+    <h4><span data-l="kk" lang="kk">Бетті жоғалтып алмаңыз</span><span data-l="ru">Чтобы страница не потерялась</span><span data-l="en" lang="en">Keep this page</span></h4>
+    <button type="button" class="btn alt" id="b-share" style="margin:10px 0"><span><span data-l="kk" lang="kk">Сілтемені өзіме жіберу<small>WhatsApp, Telegram немесе «Сақталғандар»</small></span><span data-l="ru">Отправить ссылку себе<small>WhatsApp, Telegram или «Избранное»</small></span><span data-l="en" lang="en">Send the link to myself<small>WhatsApp, Telegram or Saved</small></span></span><span class="arr">→</span></button>
+    <ol class="steps">
+      <li><span><strong>iPhone (Safari)</strong><span data-l="kk" lang="kk">Төмендегі «Бөлісу» белгісін басыңыз, содан кейін «Үй экранына қосу». Бет телефоныңызда қосымша сияқты тұрады.</span><span data-l="ru">Нажмите значок «Поделиться» внизу, затем «На экран „Домой“». Страница появится на телефоне как приложение.</span><span data-l="en" lang="en">Tap the Share icon at the bottom, then “Add to Home Screen”. The page stays on your phone like an app.</span></span></li>
+      <li><span><strong>Android (Chrome)</strong><span data-l="kk" lang="kk">Жоғарыдағы үш нүктені басыңыз, содан кейін «Басты экранға қосу».</span><span data-l="ru">Нажмите три точки вверху, затем «Добавить на главный экран».</span><span data-l="en" lang="en">Tap the three dots at the top, then “Add to Home screen”.</span></span></li>
+    </ol>
+    <p class="hint" style="margin-top:8px"><span data-l="kk" lang="kk">Көмекшінің өзі жобаңыздың ішінде сақталады: «Менің сыныбым» жобасын ашсаңыз, ол сонда тұрады.</span><span data-l="ru">Сам помощник хранится внутри вашего проекта: откройте проект «Менің сыныбым», он там.</span><span data-l="en" lang="en">The assistant itself lives inside your project: open your “My class” project and it is there.</span></p>
+  </div>
+
   <div class="card" style="margin-top:16px">
     <h4>Ақжарқын Көздібаева</h4>
     <p data-l="kk" lang="kk">Кәсіпкер, OZGE media контент-студиясының негізін қалаушы. Жасанды интеллект пен ЖИ-агенттерді күнде қолданатын практик.</p>
@@ -510,6 +520,12 @@ document.getElementById('c-tpl').addEventListener('click', e => {
 });
 document.getElementById('b-gem-top').addEventListener('click', () => document.getElementById('b-gem').click());
 document.getElementById('b-cla-top').addEventListener('click', () => document.getElementById('b-cla').click());
+document.getElementById('b-share').addEventListener('click', async () => {
+  const url = 'https://ozge-ai.github.io/ustaz/';
+  try { if (navigator.share) { await navigator.share({title: document.title, url}); return; } } catch (e) { return; }
+  copyText(url, null);
+  const b = document.getElementById('b-share'); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1500);
+});
 setLang('kk');
 </script>
 </body>
